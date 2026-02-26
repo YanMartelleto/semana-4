@@ -1,0 +1,35 @@
+.listaTarefas{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.areaTarefa{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.areaSuperior { 
+    height: 30px;
+    width:auto;
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 0px;
+}
+.dataCriacao{
+    font-size: smaller;
+}
+li{
+    list-style: none;
+}
+.tituloConcluido{
+ color: rgb(123, 123, 128);
+ text-decoration: line-through;
+}
+
+
+.descricaoConcluida{
+text-decoration: line-through;
+color: rgb(123, 123, 128);
+}
