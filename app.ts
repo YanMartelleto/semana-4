@@ -1,21 +1,21 @@
 class tarefa{
     titulo: string;
-    descricao?: string | undefined;
-    concluida: boolean; 
+    descricao?: string | undefined; 
     entrada: Date;
 
     constructor (titulo:string, descricao?:string){
         this.titulo = titulo;
         this.descricao = descricao;
-        this.concluida = false;
         this.entrada = new Date();
     }
-    renderizar (areaSuperior:HTMLDivElement, novoElemento:HTMLLIElement, diminuir:HTMLButtonElement, botaoCheck:HTMLButtonElement){
-        const novoTitulo = document.createElement ('h2');
+    renderizar (areaSuperior:HTMLDivElement, novoElemento:HTMLLIElement, diminuir:HTMLButtonElement, botaoCheck:HTMLInputElement){
+        const novoTitulo = document.createElement ('h3');
         const novaDescricao = document.createElement ('p');
         const dataCriacao = document.createElement ('time');
-        dataCriacao.className = "dataCriacao";
-
+        novoTitulo.classList.add('titulo');
+        novaDescricao.classList.add('descricao');
+        dataCriacao.classList.add("dataCriacao");
+        
         novoTitulo.textContent = this.titulo;
         novaDescricao.textContent = this.descricao;
         dataCriacao.textContent = this.entrada.toLocaleString(); 
@@ -37,21 +37,26 @@ class tarefa{
             diminuir.remove();
             const aumentar = document.createElement('button')
             areaSuperior.appendChild(aumentar)
+            aumentar.classList.add('aumentar');
             aumentar.addEventListener('click', ()=>{
                 areaSuperior.appendChild(diminuir);
                 aumentar.remove();
                 novoElemento.appendChild(novaDescricao);
-            })}
+            })
+    }
+    
     marcarConcluido(novoTitulo:HTMLHeadElement, novaDescricao:HTMLParagraphElement){
         novoTitulo.classList.toggle('tituloConcluido')
         novaDescricao.classList.toggle('descricaoConcluida')
         
     }
+    remover(areaTarefa:HTMLDivElement){
+        areaTarefa.remove();
+    }
 }
 
 const botao = document.querySelector('#novaTarefa') as HTMLButtonElement;
 const lista = document.querySelector('#listaTarefas') as HTMLUListElement;
-const definicao = document.querySelector ('#definicaoTarefa') as HTMLDivElement;
 
 botao.addEventListener('click', () =>{
     const definicaoArea = document.createElement ('div');
@@ -59,25 +64,44 @@ botao.addEventListener('click', () =>{
     const definicaoDescricao = document.createElement ('input');
     const adicionarTarefa = document.createElement ('Button');
     const cancelar = document.createElement ('Button');
+    definicaoArea.classList.add('definicaoArea');
+    definicaoTitulo.classList.add('definicaoTitulo');
+    definicaoDescricao.classList.add('definicaoDescricao');
+    adicionarTarefa.classList.add('adicionarTarefa');
+    cancelar.classList.add('cancelar');
+    
+    definicaoTitulo.type = "text";
+    definicaoDescricao.type = "text";
+
     adicionarTarefa.textContent = 'Adicionar Tarefa';
     cancelar.textContent = 'Cancelar';
-    
-    definicao.appendChild(definicaoArea);
+    definicaoTitulo.placeholder = "Qual a sua tarefa?";
+    definicaoDescricao.placeholder = "Descrição da tarefa";
+
+    lista.appendChild(definicaoArea);
     definicaoArea.appendChild(definicaoTitulo);
     definicaoArea.appendChild(definicaoDescricao);
     definicaoArea.appendChild(adicionarTarefa);
     definicaoArea.appendChild(cancelar);
     
     adicionarTarefa.addEventListener ('click', () =>{
+        if (definicaoTitulo.value.trim() === ''){
+            alert ('Sua tarefa precisa de um título!');
+        }
+        else{
         const areaTarefa = document.createElement ('div');
         const areaSuperior = document.createElement ('div');
         const novoElemento = document.createElement('li');
-        const botaoCheck = document.createElement ('button');
+        const botaoCheck = document.createElement ('input');
         const diminuir = document.createElement('button');
-
-        areaTarefa.className = "areaTarefa";
-        botaoCheck.className = "botaoCheck";
-        areaSuperior.className= "areaSuperior";
+        const remover = document.createElement('button');
+        botaoCheck.type = "Checkbox";
+        areaTarefa.classList.add("areaTarefa");
+        botaoCheck.classList.add("botaoCheck");
+        areaSuperior.classList.add ("areaSuperior");
+        diminuir.classList.add('diminuir');
+        remover.classList.add ('remover');
+        remover.textContent = "Remover tarefa"
 
         lista.appendChild(areaTarefa);
         areaTarefa.appendChild(novoElemento);
@@ -87,17 +111,16 @@ botao.addEventListener('click', () =>{
         const novaTarefa = new tarefa(definicaoTitulo.value, definicaoDescricao.value);
         novaTarefa.renderizar(areaSuperior, novoElemento, diminuir, botaoCheck);
         areaSuperior.appendChild(diminuir);
+        areaTarefa.appendChild(remover);
+        remover.addEventListener('click', ()=> {
+            novaTarefa.remover(areaTarefa);
+        })
         
-        definicaoTitulo.remove();
-        definicaoDescricao.remove();
-        adicionarTarefa.remove();
-        cancelar.remove();
-    })
+        definicaoArea.remove();
+        }
+    }) 
     cancelar.addEventListener ('click', ()=> { 
-        definicaoTitulo.remove();
-        definicaoDescricao.remove();
-        adicionarTarefa.remove();
-        cancelar.remove();
+        definicaoArea.remove();
     })
 })
 
